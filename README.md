@@ -1,6 +1,6 @@
 # PokerLab
 
-Texas Hold'em preflop trainer for 6-max cash games. The app shell, the 169 starting-hand classes, and a sample preflop chart are in place. Practice, the decision tree, the range matrix, and performance tracking are not built yet. The plan is in [PLAN.md](PLAN.md).
+Texas Hold'em preflop trainer for 6-max cash games. The app shell, the 169 starting-hand classes, a sample preflop chart, and a separate-chaining hash table are in place. Practice, the decision tree, the range matrix, and performance tracking are not built yet. The plan is in [PLAN.md](PLAN.md).
 
 ## Requirements
 
@@ -27,7 +27,7 @@ Vite prints a local URL, usually `http://localhost:5173`. The page has four tabs
 npm test
 ```
 
-Vitest checks the 169 starting-hand classes and the sample preflop chart, including UTG `72o` as a fold and BTN `AKs` as a raise. The decision tree and quicksort tests will be added with those pieces.
+Vitest checks the 169 starting-hand classes, the sample preflop chart, and the separate-chaining hash table. The decision tree and quicksort tests will be added with those pieces.
 
 ## Production build
 
