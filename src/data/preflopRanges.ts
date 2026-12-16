@@ -90,7 +90,7 @@ export function rowsFor(situationId: SituationId): StrategyRow[] {
   return STRATEGY_ROWS.filter((row) => row.situationId === situationId)
 }
 
-/** Linear scan of the compiled chart. Later lookup uses the hash table. */
+/** Linear scan of the compiled chart rows. */
 export function actionFor(situationId: string, handCode: string): Action | undefined {
   if (findSituation(situationId) === undefined) return undefined
   for (const row of STRATEGY_ROWS) {

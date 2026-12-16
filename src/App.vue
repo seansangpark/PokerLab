@@ -1,22 +1,18 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import PracticeMode from './components/PracticeMode.vue'
 
 type TabId = 'practice' | 'tree' | 'ranges' | 'performance'
 
 interface Tab {
   id: TabId
   label: string
-  heading: string
-  body: string
+  heading?: string
+  body?: string
 }
 
 const tabs: Tab[] = [
-  {
-    id: 'practice',
-    label: 'Practice',
-    heading: 'Preflop practice',
-    body: 'This tab will deal a random starting hand, position, and preflop situation. Choosing Fold, Call, Raise, 3-Bet, or 4-Bet will show whether that action matches the sample chart.',
-  },
+  { id: 'practice', label: 'Practice' },
   {
     id: 'tree',
     label: 'Decision tree',
@@ -67,7 +63,7 @@ function selectTab(id: TabId) {
         role="tab"
         :id="`tab-${tab.id}`"
         :aria-selected="activeId === tab.id"
-        :aria-controls="`panel-${tab.id}`"
+        aria-controls="panel-main"
         :tabindex="activeId === tab.id ? 0 : -1"
         @click="selectTab(tab.id)"
       >
@@ -76,14 +72,17 @@ function selectTab(id: TabId) {
     </nav>
 
     <section
-      :id="`panel-${activeTab.id}`"
+      id="panel-main"
       role="tabpanel"
-      :aria-labelledby="`tab-${activeTab.id}`"
+      :aria-labelledby="`tab-${activeId}`"
       class="panel"
     >
-      <h2>{{ activeTab.heading }}</h2>
-      <p>{{ activeTab.body }}</p>
-      <p class="status">Not built yet</p>
+      <PracticeMode v-show="activeId === 'practice'" />
+      <template v-if="activeTab.heading !== undefined && activeTab.body !== undefined">
+        <h2>{{ activeTab.heading }}</h2>
+        <p>{{ activeTab.body }}</p>
+        <p class="status">Not built yet</p>
+      </template>
     </section>
   </div>
 </template>
