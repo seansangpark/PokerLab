@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { collectScenarios, PREFLOP_ROOTS } from '../src/algorithms/DecisionTree'
 import { StrategyIndex } from '../src/algorithms/StrategyIndex'
 import { STRATEGY_ROWS } from '../src/data/preflopRanges'
-import { SITUATIONS } from '../src/domain/types'
 import {
   clearSession,
   dealSpot,
@@ -13,12 +13,13 @@ import {
 const index = new StrategyIndex(STRATEGY_ROWS)
 
 describe('practice attempts', () => {
-  it('deals the first and last entries of the hand and situation vectors', () => {
-    expect(dealSpot(() => 0)).toMatchObject({ hand: 'AA', situation: SITUATIONS[0] })
+  it('deals the first and last entries collected from the decision tree', () => {
+    const scenarios = collectScenarios(PREFLOP_ROOTS)
+    expect(dealSpot(() => 0)).toMatchObject({ hand: 'AA', situation: { id: scenarios[0] } })
 
     const last = dealSpot(() => 0.999999)
     expect(last.hand).toBe('22')
-    expect(last.situation.id).toBe('btn-vs-3bet')
+    expect(last.situation.id).toBe(scenarios[scenarios.length - 1])
   })
 
   it('records a correct button open of AKs', () => {

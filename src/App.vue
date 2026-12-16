@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import DecisionTree from './components/DecisionTree.vue'
 import PracticeMode from './components/PracticeMode.vue'
 
 type TabId = 'practice' | 'tree' | 'ranges' | 'performance'
@@ -13,12 +14,7 @@ interface Tab {
 
 const tabs: Tab[] = [
   { id: 'practice', label: 'Practice' },
-  {
-    id: 'tree',
-    label: 'Decision tree',
-    heading: 'Interactive decision tree',
-    body: 'This tab will show the legal actions that follow an earlier preflop decision. The first deep branch is a button open, then the big blind’s fold, call, or 3-bet.',
-  },
+  { id: 'tree', label: 'Decision tree' },
   {
     id: 'ranges',
     label: 'Ranges',
@@ -78,6 +74,7 @@ function selectTab(id: TabId) {
       class="panel"
     >
       <PracticeMode v-show="activeId === 'practice'" />
+      <DecisionTree v-show="activeId === 'tree'" />
       <template v-if="activeTab.heading !== undefined && activeTab.body !== undefined">
         <h2>{{ activeTab.heading }}</h2>
         <p>{{ activeTab.body }}</p>

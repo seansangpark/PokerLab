@@ -1,7 +1,8 @@
 import { reactive } from 'vue'
+import { collectScenarios, PREFLOP_ROOTS } from '../algorithms/DecisionTree'
 import { StrategyIndex } from '../algorithms/StrategyIndex'
 import { STARTING_HANDS } from '../domain/hands'
-import { findSituation, SITUATIONS, type Action, type Situation, type SituationId } from '../domain/types'
+import { findSituation, type Action, type Situation, type SituationId } from '../domain/types'
 
 export interface Attempt {
   hand: string
@@ -22,10 +23,20 @@ export function clearSession(): void {
   sessionAttempts.splice(0, sessionAttempts.length)
 }
 
-/** Pick a starting hand and a supported situation. `random` returns a value in [0, 1). */
+function situationsFromTree(): Situation[] {
+  return collectScenarios(PREFLOP_ROOTS).map((id) => {
+    const situation = findSituation(id)
+    if (situation === undefined) throw new Error(`unknown tree scenario ${id}`)
+    return situation
+  })
+}
+
+const PRACTICE_SITUATIONS = situationsFromTree()
+
+/** Pick a starting hand and a hero decision from the preflop tree. `random` returns a value in [0, 1). */
 export function dealSpot(random: () => number = Math.random): Spot {
   const hand = STARTING_HANDS[Math.floor(random() * STARTING_HANDS.length)]
-  const situation = SITUATIONS[Math.floor(random() * SITUATIONS.length)]
+  const situation = PRACTICE_SITUATIONS[Math.floor(random() * PRACTICE_SITUATIONS.length)]
   if (hand === undefined || situation === undefined) throw new Error('practice deck is empty')
   return { hand: hand.code, situation }
 }
