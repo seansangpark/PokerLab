@@ -19,7 +19,7 @@ Vite prints a local URL, usually `http://localhost:5173`. Practice and the decis
 npm test
 ```
 
-Vitest covers the hand classes, the sample chart, the hash table, hash lookup compared with linear search, practice grading, and the decision tree.
+Vitest covers the hand classes, the sample chart, the hash table, hash lookup compared with linear search, practice grading, the decision tree, and quicksort ranking.
 
 ```bash
 npm run build
