@@ -1,6 +1,6 @@
 # PokerLab
 
-6-max preflop trainer. Practice deals a hand from the decision tree and checks it against the sample chart. Performance tracking is not built yet. See [PLAN.md](PLAN.md).
+6-max preflop trainer. Practice deals a hand from the decision tree, the range matrix shows the sample chart, and the dashboard ranks weak spots. See [PLAN.md](PLAN.md).
 
 ## Setup
 
@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Vite prints a local URL, usually `http://localhost:5173`. Practice and the decision tree are usable. Ranges and performance are not built yet.
+Vite prints a local URL, usually `http://localhost:5173`. Practice, the decision tree, the range matrix, and the performance dashboard are usable.
 
 ## Test
 

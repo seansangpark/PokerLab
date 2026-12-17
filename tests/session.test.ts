@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { rankSession } from '../src/session/Session'
+import { rankSession, weakestBucket } from '../src/session/Session'
 import type { Attempt } from '../src/session/attempts'
 
 function attempt(hand: string, situation: Attempt['situation'], correct: boolean): Attempt {
@@ -38,6 +38,7 @@ describe('session ranking', () => {
       'BB facing a BTN raise',
       'BTN, unopened pot',
     ])
+    expect(weakestBucket(ranking)?.label).toBe('UTG')
     expect(attempts).toHaveLength(6)
   })
 })

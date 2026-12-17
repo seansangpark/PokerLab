@@ -41,6 +41,17 @@ function finish(buckets: AccuracyBucket[]): AccuracyBucket[] {
   return quickSort(buckets, compareAccuracy)
 }
 
+/** The lowest-accuracy leader across position, hand category, and situation. */
+export function weakestBucket(ranking: SessionRanking): AccuracyBucket | undefined {
+  const leaders = [ranking.byPosition[0], ranking.byCategory[0], ranking.bySituation[0]]
+  let weakest: AccuracyBucket | undefined
+  for (const bucket of leaders) {
+    if (bucket === undefined) continue
+    if (weakest === undefined || compareAccuracy(bucket, weakest) < 0) weakest = bucket
+  }
+  return weakest
+}
+
 /** Group the attempt vector and rank each group from weakest to strongest. */
 export function rankSession(attempts: readonly Attempt[]): SessionRanking {
   const byPosition: AccuracyBucket[] = []

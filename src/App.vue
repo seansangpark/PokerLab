@@ -1,40 +1,20 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { ref } from 'vue'
 import DecisionTree from './components/DecisionTree.vue'
+import PerformanceDashboard from './components/PerformanceDashboard.vue'
 import PracticeMode from './components/PracticeMode.vue'
+import RangeExplorer from './components/RangeExplorer.vue'
 
 type TabId = 'practice' | 'tree' | 'ranges' | 'performance'
 
-interface Tab {
-  id: TabId
-  label: string
-  heading?: string
-  body?: string
-}
-
-const tabs: Tab[] = [
+const tabs: { id: TabId; label: string }[] = [
   { id: 'practice', label: 'Practice' },
   { id: 'tree', label: 'Decision tree' },
-  {
-    id: 'ranges',
-    label: 'Ranges',
-    heading: 'Preflop range explorer',
-    body: 'This tab will show a 13×13 starting-hand matrix. Selecting a hand and a situation will display the action recommended by the sample strategy.',
-  },
-  {
-    id: 'performance',
-    label: 'Performance',
-    heading: 'Performance analyzer',
-    body: 'This tab will track accuracy by position, hand category, and situation, then rank the weakest areas so the next practice target is clear.',
-  },
+  { id: 'ranges', label: 'Ranges' },
+  { id: 'performance', label: 'Performance' },
 ]
 
 const activeId = ref<TabId>('practice')
-
-const activeTab = computed(() => {
-  const match = tabs.find((tab) => tab.id === activeId.value)
-  return match ?? tabs[0]
-})
 
 function selectTab(id: TabId) {
   activeId.value = id
@@ -67,19 +47,11 @@ function selectTab(id: TabId) {
       </button>
     </nav>
 
-    <section
-      id="panel-main"
-      role="tabpanel"
-      :aria-labelledby="`tab-${activeId}`"
-      class="panel"
-    >
+    <section id="panel-main" role="tabpanel" :aria-labelledby="`tab-${activeId}`" class="panel">
       <PracticeMode v-show="activeId === 'practice'" />
       <DecisionTree v-show="activeId === 'tree'" />
-      <template v-if="activeTab.heading !== undefined && activeTab.body !== undefined">
-        <h2>{{ activeTab.heading }}</h2>
-        <p>{{ activeTab.body }}</p>
-        <p class="status">Not built yet</p>
-      </template>
+      <RangeExplorer v-show="activeId === 'ranges'" />
+      <PerformanceDashboard v-show="activeId === 'performance'" />
     </section>
   </div>
 </template>
