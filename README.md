@@ -61,17 +61,6 @@ The first 13×13 matrix skipped a rank index that was missing. A skipped index c
 - Postflop play, multiway pots, accounts, and a backend are out of scope.
 - The attempt log lives in memory and clears on refresh.
 
-## Walkthrough
+## AI Use and Reflection
 
-Record this yourself, about 3–5 minutes.
-
-1. From `PokerLab/`, run `npm install` if needed, then `npm run dev`, and open the printed URL.
-2. On **Practice**, read the situation and hand, choose an action, and show the Match or Miss line and the answered count.
-3. On **Decision tree**, raise from UTG and show that the hand ends. Then raise from the button, open the big blind, choose 3-Bet, and show Fold, Call, and 4-Bet.
-4. On **Ranges**, show AKs as Raise on the button, 72o as Fold, then switch to BB facing a BTN raise and show AKs as 3-Bet.
-5. On **Performance**, show the empty state, go back to the answered practice hand, and show the counts, the bars, and the “Practice this next” line.
-6. In a terminal, run `npm test` and show the suite passing.
-
-## Credits
-
-Sean Park, CIS 277. The app uses Vue 3, Vite, TypeScript, and Vitest. The hash table, the decision tree, quicksort, and the sample charts are written for this project.
+Cursor helped implement the hash table, decision tree, quicksort, and Vitest cases, and helped draft the complexity notes in this README. I checked the result with `npm test`, including the button-open grade, the `open:BTN|AKs` hash versus linear counts, the empty ranking, and the unknown-key miss.
